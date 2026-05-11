@@ -68,7 +68,11 @@ export class AuthService {
     return user;
   }
 
-  private generateTokenResponse(user: { id: number; email: string; role: string }) {
+  private generateTokenResponse(user: {
+    id: number;
+    email: string;
+    role: string;
+  }) {
     const payload = { sub: user.id, email: user.email, role: user.role };
     const token = this.jwt.sign(payload);
     return {

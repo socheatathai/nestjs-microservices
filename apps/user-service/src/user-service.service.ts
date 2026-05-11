@@ -94,9 +94,7 @@ export class UserServiceService {
         err instanceof Prisma.PrismaClientKnownRequestError &&
         err.code === 'P2002'
       ) {
-        throw new ConflictException(
-          `Email "${dto.email}" is already in use`,
-        );
+        throw new ConflictException(`Email "${dto.email}" is already in use`);
       }
       throw err;
     }

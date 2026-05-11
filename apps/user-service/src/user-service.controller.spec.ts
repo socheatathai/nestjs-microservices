@@ -65,7 +65,10 @@ describe('UserServiceController', () => {
       const updated = { id: 1, name: 'Updated', email: 'test@test.com' };
       service.update.mockResolvedValue(updated as any);
 
-      const result = await controller.update({ id: 1, data: { name: 'Updated' } });
+      const result = await controller.update({
+        id: 1,
+        data: { name: 'Updated' },
+      });
       expect(result).toEqual(updated);
     });
   });

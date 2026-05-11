@@ -40,7 +40,13 @@ describe('PaymentServiceService', () => {
   describe('create', () => {
     it('should create a payment when user exists', async () => {
       prisma.user.findUnique.mockResolvedValue({ id: 1 });
-      const payment = { id: 1, userId: 1, amount: 50, currency: 'USD', status: 'PENDING' };
+      const payment = {
+        id: 1,
+        userId: 1,
+        amount: 50,
+        currency: 'USD',
+        status: 'PENDING',
+      };
       prisma.payment.create.mockResolvedValue(payment);
 
       const result = await service.create({ userId: 1, amount: 50 });
@@ -50,9 +56,9 @@ describe('PaymentServiceService', () => {
     it('should throw BadRequestException when user does not exist', async () => {
       prisma.user.findUnique.mockResolvedValue(null);
 
-      await expect(
-        service.create({ userId: 999, amount: 50 }),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.create({ userId: 999, amount: 50 })).rejects.toThrow(
+        BadRequestException,
+      );
     });
   });
 

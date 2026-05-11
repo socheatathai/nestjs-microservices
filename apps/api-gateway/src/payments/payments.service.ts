@@ -1,11 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { firstValueFrom, timeout } from 'rxjs';
-import {
-  CacheService,
-  PAYMENT_PATTERNS,
-  SERVICE_TOKENS,
-} from '@app/common';
+import { CacheService, PAYMENT_PATTERNS, SERVICE_TOKENS } from '@app/common';
 import { CreatePaymentDto } from './dto/create-payment.dto';
 import { UpdatePaymentDto } from './dto/update-payment.dto';
 

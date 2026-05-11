@@ -1,9 +1,4 @@
-import {
-  Inject,
-  Injectable,
-  Logger,
-  OnModuleDestroy,
-} from '@nestjs/common';
+import { Inject, Injectable, Logger, OnModuleDestroy } from '@nestjs/common';
 import Redis from 'ioredis';
 
 export const REDIS_CLIENT = 'REDIS_CLIENT';
@@ -29,8 +24,7 @@ export class RedisService implements OnModuleDestroy {
   }
 
   async set(key: string, value: unknown, ttlSeconds?: number): Promise<void> {
-    const payload =
-      typeof value === 'string' ? value : JSON.stringify(value);
+    const payload = typeof value === 'string' ? value : JSON.stringify(value);
     if (ttlSeconds && ttlSeconds > 0) {
       await this.client.set(key, payload, 'EX', ttlSeconds);
     } else {

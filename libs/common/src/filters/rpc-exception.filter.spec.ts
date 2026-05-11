@@ -1,7 +1,4 @@
-import {
-  HttpStatus,
-  NotFoundException,
-} from '@nestjs/common';
+import { HttpStatus, NotFoundException } from '@nestjs/common';
 import { AllExceptionsFilter } from './rpc-exception.filter';
 
 describe('AllExceptionsFilter', () => {

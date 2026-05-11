@@ -26,14 +26,19 @@ const mockPrisma = {
   user: {
     findUnique: jest.fn(({ where }) => {
       return Promise.resolve(
-        mockUsers.find(
-          (u) => u.id === where.id || u.email === where.email,
-        ) || null,
+        mockUsers.find((u) => u.id === where.id || u.email === where.email) ||
+          null,
       );
     }),
     findMany: jest.fn(() => Promise.resolve(mockUsers)),
     create: jest.fn(({ data }) => {
-      const user = { id: ++userIdCounter, ...data, role: 'USER', createdAt: new Date(), updatedAt: new Date() };
+      const user = {
+        id: ++userIdCounter,
+        ...data,
+        role: 'USER',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
       mockUsers.push(user);
       return Promise.resolve(user);
     }),
@@ -71,7 +76,7 @@ const mockCacheService = {
     }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }]),
   ],
-  controllers: [ AuthController],
+  controllers: [AuthController],
   providers: [
     AuthService,
     JwtStrategy,
@@ -197,7 +202,11 @@ describe('API Gateway (e2e)', () => {
       // First register
       await request(app.getHttpServer())
         .post('/auth/register')
-        .send({ name: 'Login Test', email: 'login@test.com', password: 'pass123' });
+        .send({
+          name: 'Login Test',
+          email: 'login@test.com',
+          password: 'pass123',
+        });
 
       return request(app.getHttpServer())
         .post('/auth/login')
@@ -238,9 +247,7 @@ describe('API Gateway (e2e)', () => {
     });
 
     it('GET /auth/profile should reject without token', () => {
-      return request(app.getHttpServer())
-        .get('/auth/profile')
-        .expect(401);
+      return request(app.getHttpServer()).get('/auth/profile').expect(401);
     });
 
     it('GET /auth/profile should reject invalid token', () => {

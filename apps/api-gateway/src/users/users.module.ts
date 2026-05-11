@@ -15,9 +15,7 @@ import { UsersService } from './users.service';
         useFactory: (config: ConfigService) => ({
           transport: Transport.RMQ,
           options: {
-            urls: [
-              config.get<string>('RABBITMQ_URL', 'amqp://localhost:5672'),
-            ],
+            urls: [config.get<string>('RABBITMQ_URL', 'amqp://localhost:5672')],
             queue: config.get<string>('USER_QUEUE', 'user_queue'),
             queueOptions: { durable: false },
           },

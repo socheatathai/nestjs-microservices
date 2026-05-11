@@ -8,7 +8,12 @@ import {
   Patch,
   Post,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiOperation, ApiParam, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiOperation,
+  ApiParam,
+  ApiTags,
+} from '@nestjs/swagger';
 import { Roles, Role } from '@app/common';
 import { CreatePaymentDto } from './dto/create-payment.dto';
 import { UpdatePaymentDto } from './dto/update-payment.dto';
@@ -49,10 +54,7 @@ export class PaymentsController {
   @Patch(':id')
   @ApiOperation({ summary: 'Update payment by ID' })
   @ApiParam({ name: 'id', example: 1 })
-  update(
-    @Param('id', ParseIntPipe) id: number,
-    @Body() dto: UpdatePaymentDto,
-  ) {
+  update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdatePaymentDto) {
     return this.payments.update(id, dto);
   }
 

@@ -15,9 +15,7 @@ import { PaymentsService } from './payments.service';
         useFactory: (config: ConfigService) => ({
           transport: Transport.RMQ,
           options: {
-            urls: [
-              config.get<string>('RABBITMQ_URL', 'amqp://localhost:5672'),
-            ],
+            urls: [config.get<string>('RABBITMQ_URL', 'amqp://localhost:5672')],
             queue: config.get<string>('PAYMENT_QUEUE', 'payment_queue'),
             queueOptions: { durable: false },
           },

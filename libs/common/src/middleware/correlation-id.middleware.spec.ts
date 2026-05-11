@@ -1,4 +1,7 @@
-import { CorrelationIdMiddleware, CORRELATION_ID_HEADER } from './correlation-id.middleware';
+import {
+  CorrelationIdMiddleware,
+  CORRELATION_ID_HEADER,
+} from './correlation-id.middleware';
 
 describe('CorrelationIdMiddleware', () => {
   let middleware: CorrelationIdMiddleware;

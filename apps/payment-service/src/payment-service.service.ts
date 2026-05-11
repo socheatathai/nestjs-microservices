@@ -22,9 +22,7 @@ export class PaymentServiceService {
         where: { id: dto.userId },
       });
       if (!user) {
-        throw new BadRequestException(
-          `User ${dto.userId} does not exist`,
-        );
+        throw new BadRequestException(`User ${dto.userId} does not exist`);
       }
 
       const payment = await tx.payment.create({

@@ -7,14 +7,10 @@ import { randomUUID } from 'crypto';
     PinoLoggerModule.forRoot({
       pinoHttp: {
         genReqId: (req) => {
-          return (
-            (req.headers['x-correlation-id'] as string) || randomUUID()
-          );
+          return (req.headers['x-correlation-id'] as string) || randomUUID();
         },
         customProps: (req) => ({
-          correlationId:
-            (req.headers['x-correlation-id'] as string) ||
-            req.id,
+          correlationId: (req.headers['x-correlation-id'] as string) || req.id,
         }),
         transport:
           process.env.NODE_ENV !== 'production'

@@ -24,9 +24,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       status = exception.getStatus();
       const exResponse = exception.getResponse();
       message =
-        typeof exResponse === 'string'
-          ? exResponse
-          : (exResponse as object);
+        typeof exResponse === 'string' ? exResponse : (exResponse as object);
     } else if (this.isRpcError(exception)) {
       // RPC errors forwarded from microservices
       status = (exception as any).status || HttpStatus.INTERNAL_SERVER_ERROR;

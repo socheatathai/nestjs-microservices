@@ -87,7 +87,10 @@ describe('UsersService', () => {
         id: 1,
         data: dto,
       });
-      expect(cacheService.invalidate).toHaveBeenCalledWith('users:1', 'users:all');
+      expect(cacheService.invalidate).toHaveBeenCalledWith(
+        'users:1',
+        'users:all',
+      );
     });
   });
 
@@ -100,7 +103,10 @@ describe('UsersService', () => {
 
       expect(res).toEqual(result);
       expect(clientProxy.send).toHaveBeenCalledWith('user.delete', { id: 1 });
-      expect(cacheService.invalidate).toHaveBeenCalledWith('users:1', 'users:all');
+      expect(cacheService.invalidate).toHaveBeenCalledWith(
+        'users:1',
+        'users:all',
+      );
     });
   });
 

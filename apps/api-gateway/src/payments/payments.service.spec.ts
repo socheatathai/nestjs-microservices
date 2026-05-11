@@ -106,7 +106,10 @@ describe('PaymentsService', () => {
       const result = await service.update(1, dto as any);
 
       expect(result).toEqual(payment);
-      expect(cacheService.invalidate).toHaveBeenCalledWith('payments:1', 'payments:all');
+      expect(cacheService.invalidate).toHaveBeenCalledWith(
+        'payments:1',
+        'payments:all',
+      );
     });
   });
 
@@ -117,8 +120,13 @@ describe('PaymentsService', () => {
       const result = await service.remove(1);
 
       expect(result).toEqual({ id: 1, deleted: true });
-      expect(cacheService.invalidate).toHaveBeenCalledWith('payments:1', 'payments:all');
-      expect(cacheService.invalidatePattern).toHaveBeenCalledWith('payments:user:*');
+      expect(cacheService.invalidate).toHaveBeenCalledWith(
+        'payments:1',
+        'payments:all',
+      );
+      expect(cacheService.invalidatePattern).toHaveBeenCalledWith(
+        'payments:user:*',
+      );
     });
   });
 });

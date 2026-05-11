@@ -35,7 +35,16 @@ describe('UserServiceService', () => {
 
   describe('findAll', () => {
     it('should return an array of users', async () => {
-      const users = [{ id: 1, name: 'Test', email: 'test@test.com', role: 'USER', createdAt: new Date(), updatedAt: new Date() }];
+      const users = [
+        {
+          id: 1,
+          name: 'Test',
+          email: 'test@test.com',
+          role: 'USER',
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        },
+      ];
       (prisma.user.findMany as jest.Mock).mockResolvedValue(users);
 
       const result = await service.findAll();
@@ -49,7 +58,14 @@ describe('UserServiceService', () => {
 
   describe('findOne', () => {
     it('should return a user by id', async () => {
-      const user = { id: 1, name: 'Test', email: 'test@test.com', role: 'USER', createdAt: new Date(), updatedAt: new Date() };
+      const user = {
+        id: 1,
+        name: 'Test',
+        email: 'test@test.com',
+        role: 'USER',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
       (prisma.user.findUnique as jest.Mock).mockResolvedValue(user);
 
       const result = await service.findOne(1);
@@ -65,7 +81,14 @@ describe('UserServiceService', () => {
 
   describe('remove', () => {
     it('should delete a user', async () => {
-      const user = { id: 1, name: 'Test', email: 'test@test.com', role: 'USER', createdAt: new Date(), updatedAt: new Date() };
+      const user = {
+        id: 1,
+        name: 'Test',
+        email: 'test@test.com',
+        role: 'USER',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
       (prisma.user.findUnique as jest.Mock).mockResolvedValue(user);
       (prisma.user.delete as jest.Mock).mockResolvedValue(user);
 

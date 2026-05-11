@@ -5,10 +5,7 @@ import { UserServiceController } from './user-service.controller';
 import { UserServiceService } from './user-service.service';
 
 @Module({
-  imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
-    PrismaModule,
-  ],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), PrismaModule],
   controllers: [UserServiceController],
   providers: [UserServiceService],
 })
