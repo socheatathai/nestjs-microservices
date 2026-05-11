@@ -10,7 +10,7 @@
     "build:api-gateway": "nest build api-gateway",
     "build:user-service": "nest build user-service",
     "build:payment-service": "nest build payment-service",
-    "format": "prettier --write \"apps/**/*.ts\" \"libs/**/*.ts\"",
+    "format": "prettier --write \"{apps,libs}/**/*.ts\"",
     "start": "nest start api-gateway",
     "dev:api-gateway": "nest start api-gateway --watch",
     "dev:user-service": "nest start user-service --watch",

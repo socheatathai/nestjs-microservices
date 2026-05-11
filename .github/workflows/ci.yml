@@ -42,7 +42,7 @@ jobs:
         run: npm run lint
 
       - name: Check formatting
-        run: npx prettier --check "apps/**/*.ts" "libs/**/*.ts"
+        run: npx prettier --check "{apps,libs}/**/*.ts"
 
   test:
     name: Unit Tests

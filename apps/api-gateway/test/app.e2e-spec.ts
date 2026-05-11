@@ -200,13 +200,11 @@ describe('API Gateway (e2e)', () => {
   describe('Auth - Login', () => {
     it('POST /auth/login should login with valid credentials', async () => {
       // First register
-      await request(app.getHttpServer())
-        .post('/auth/register')
-        .send({
-          name: 'Login Test',
-          email: 'login@test.com',
-          password: 'pass123',
-        });
+      await request(app.getHttpServer()).post('/auth/register').send({
+        name: 'Login Test',
+        email: 'login@test.com',
+        password: 'pass123',
+      });
 
       return request(app.getHttpServer())
         .post('/auth/login')
