@@ -418,9 +418,9 @@ nestjs-microservices/
 | `npm run build:api-gateway` | Build API Gateway only |
 | `npm run build:user-service` | Build User Service only |
 | `npm run build:payment-service` | Build Payment Service only |
-| `npm run start:api-gateway` | Start API Gateway in watch mode |
-| `npm run start:user-service` | Start User Service in watch mode |
-| `npm run start:payment-service` | Start Payment Service in watch mode |
+| `npm run dev:api-gateway` | Start API Gateway in watch mode |
+| `npm run dev:user-service` | Start User Service in watch mode |
+| `npm run dev:payment-service` | Start Payment Service in watch mode |
 | `npm run start:prod:api-gateway` | Start API Gateway (production) |
 | `npm run start:prod:user-service` | Start User Service (production) |
 | `npm run start:prod:payment-service` | Start Payment Service (production) |

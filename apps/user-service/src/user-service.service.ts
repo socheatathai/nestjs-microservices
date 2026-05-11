@@ -22,7 +22,8 @@ export class UserServiceService {
         data.password = await bcrypt.hash('changeme123', 10);
       }
       const user = await this.prisma.user.create({ data });
-      const { password, ...result } = user;
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { password: _, ...result } = user;
       return result;
     } catch (err) {
       if (

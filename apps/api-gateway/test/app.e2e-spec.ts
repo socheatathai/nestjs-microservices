@@ -5,16 +5,15 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule, JwtService } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { ThrottlerModule } from '@nestjs/throttler';
-import { APP_FILTER } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import {
   AllExceptionsFilter,
   CacheService,
   CorrelationIdMiddleware,
+  JwtAuthGuard,
   JwtStrategy,
   PrismaService,
 } from '@app/common';
-import { ApiGatewayController } from '../src/api-gateway.controller';
-import { ApiGatewayService } from '../src/api-gateway.service';
 import { AuthController } from '../src/auth/auth.controller';
 import { AuthService } from '../src/auth/auth.service';
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
@@ -72,14 +71,14 @@ const mockCacheService = {
     }),
     ThrottlerModule.forRoot([{ ttl: 60000, limit: 100 }]),
   ],
-  controllers: [ApiGatewayController, AuthController],
+  controllers: [ AuthController],
   providers: [
-    ApiGatewayService,
     AuthService,
     JwtStrategy,
     { provide: PrismaService, useValue: mockPrisma },
     { provide: CacheService, useValue: mockCacheService },
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
   ],
 })
 class TestAppModule implements NestModule {
@@ -97,7 +96,7 @@ describe('API Gateway (e2e)', () => {
     mockUsers.length = 0;
     userIdCounter = 0;
 
-    process.env.JWT_SECRET = 'test-secret';
+    process.env.JWT_SECRET = '8c1f7d3a9b4e6f2d0a5c8e1b7f9d3c6a';
 
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [TestAppModule],

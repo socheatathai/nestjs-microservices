@@ -11,7 +11,6 @@ jest.mock('bcrypt');
 describe('AuthService', () => {
   let service: AuthService;
   let prisma: any;
-  let jwt: jest.Mocked<JwtService>;
 
   beforeEach(async () => {
     const mockPrisma = {
@@ -36,7 +35,6 @@ describe('AuthService', () => {
 
     service = module.get<AuthService>(AuthService);
     prisma = module.get(PrismaService);
-    jwt = module.get(JwtService);
   });
 
   it('should be defined', () => {

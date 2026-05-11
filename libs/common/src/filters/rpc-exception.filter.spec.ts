@@ -1,5 +1,4 @@
 import {
-  HttpException,
   HttpStatus,
   NotFoundException,
 } from '@nestjs/common';

@@ -4,9 +4,12 @@
   "testEnvironment": "node",
   "testRegex": ".e2e-spec.ts$",
   "transform": {
-    "^.+\\.(t|j)s$": "ts-jest"
+    "^.+\\.(t|j)s$": ["ts-jest", {
+      "isolatedModules": true
+    }]
   },
   "moduleNameMapper": {
-    "^@app/common(.*)$": "<rootDir>/../../../libs/common/src$1"
+    "^@app/common(.*)$": "<rootDir>/../../../libs/common/src$1",
+    "^\\.\\./src/(.*)$": "<rootDir>/../src/$1"
   }
 }

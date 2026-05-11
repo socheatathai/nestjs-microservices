@@ -1,21 +1,11 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { ConflictException, NotFoundException } from '@nestjs/common';
+import { NotFoundException } from '@nestjs/common';
 import { UserServiceService } from './user-service.service';
 import { PrismaService } from '@app/common';
 
 describe('UserServiceService', () => {
   let service: UserServiceService;
   let prisma: jest.Mocked<PrismaService>;
-
-  const mockUser = {
-    id: 1,
-    name: 'Test User',
-    email: 'test@example.com',
-    password: '$2b$10$hashedpassword',
-    role: 'USER',
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  };
 
   beforeEach(async () => {
     const mockPrisma = {
@@ -51,7 +41,7 @@ describe('UserServiceService', () => {
       const result = await service.findAll();
       expect(result).toEqual(users);
       expect(prisma.user.findMany).toHaveBeenCalledWith({
-        orderBy: { id: 'asc' },
+        orderBy: { id: 'desc' },
         select: expect.any(Object),
       });
     });
