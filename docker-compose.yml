@@ -1,0 +1,114 @@
+services:
+  # Infrastructure
+  postgres:
+    image: postgres:16
+    container_name: nestjs_microservices_postgres
+    restart: always
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: db_local_micro
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: nestjs_microservices_rabbitmq
+    restart: always
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: nestjs_microservices_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Application Services
+  api-gateway:
+    build:
+      context: .
+      dockerfile: apps/api-gateway/Dockerfile
+    container_name: nestjs_api_gateway
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://postgres:root@postgres:5432/db_local_micro?schema=public
+      RABBITMQ_URL: amqp://rabbitmq:5672
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      API_GATEWAY_PORT: 3000
+      JWT_SECRET: VnJ5N2Q5Qm1LcjR4V3BqU2Y4TnZ0Q2s2Wm1ReDNhSg==
+      JWT_EXPIRES_IN: 1d
+      THROTTLE_TTL: 60000
+      THROTTLE_LIMIT: 100
+      CACHE_TTL_SECONDS: 60
+      NODE_ENV: production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  user-service:
+    build:
+      context: .
+      dockerfile: apps/user-service/Dockerfile
+    container_name: nestjs_user_service
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://postgres:root@postgres:5432/db_local_micro?schema=public
+      RABBITMQ_URL: amqp://rabbitmq:5672
+      USER_QUEUE: user_queue
+      NODE_ENV: production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: apps/payment-service/Dockerfile
+    container_name: nestjs_payment_service
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://postgres:root@postgres:5432/db_local_micro?schema=public
+      RABBITMQ_URL: amqp://rabbitmq:5672
+      PAYMENT_QUEUE: payment_queue
+      NODE_ENV: production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
